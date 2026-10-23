@@ -28,3 +28,9 @@ The yoga-break notice bar hides itself after `site.yogaResumes.until`.
 - `node scripts/make-brand.mjs` cuts the palm/hut icon out of the original logo and builds the app icons.
 - `node scripts/optimize-assets.mjs` recompresses `public/` (photos ≤1600px, q78) — run after adding photos.
 - `node scripts/font-match.mjs` renders candidate fonts against the logo lettering (Itim was the closest match; needs `npm i -D playwright` first).
+
+## Deployment
+
+- Repo: https://github.com/ajaymuthupandy/islandgardenhuts-redesign (branch `main`)
+- Vercel project: `islandgardenhuts-redesign` (team `ajaymuthupandy`), connected to this repo — every push to `main` deploys to production.
+- Images are served through Next.js image optimization (WebP, 5 widths, 31-day cache; see `next.config.ts`), and `.vercelignore` keeps `audit/` and `scripts/` out of the upload.
