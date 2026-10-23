@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Island Garden Huts & Yoga Shala
 
-## Getting Started
+Single-page Next.js redesign of [islandgardenhuts.com](https://islandgardenhuts.com).
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+| --- | --- |
+| All copy, links, phone numbers, menu, schedule | `src/data/site.ts` |
+| Photo list + alt text | `src/data/images.ts` (files in `public/images/`) |
+| Sections (one file each) | `src/components/sections/` |
+| Colours, spacing, type scale | `src/app/globals.css` (`@theme`) |
+| Scroll animations | `src/components/ui/Motion.tsx` (`data-reveal`, `data-parallax`, `data-clip`, `data-scale`) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The yoga-break notice bar hides itself after `site.yogaResumes.until`.
 
-## Learn More
+## Asset scripts
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `node scripts/fetch-assets.mjs` re-downloads the original photos from the live site CDN.
+- `node scripts/make-brand.mjs` cuts the palm/hut icon out of the original logo and builds the app icons.
+- `node scripts/optimize-assets.mjs` recompresses `public/` (photos ≤1600px, q78) — run after adding photos.
+- `node scripts/font-match.mjs` renders candidate fonts against the logo lettering (Itim was the closest match; needs `npm i -D playwright` first).

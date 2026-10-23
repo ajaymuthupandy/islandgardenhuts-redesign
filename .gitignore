@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# asset/screenshot scratch output
+/scripts/.cache
+
+# raw audit captures (the report embeds what it needs)
+/audit/screenshots

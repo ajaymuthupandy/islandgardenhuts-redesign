@@ -1,0 +1,5 @@
+# not needed to build or serve the site
+audit
+scripts
+*.md
+!README.md
